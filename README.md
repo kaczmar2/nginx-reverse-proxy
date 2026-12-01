@@ -328,7 +328,7 @@ configuration. Putting an include in the wrong scope causes a startup error.
 
 | File | Where to include it | What it does |
 | --- | --- | --- |
-| `ssl_settings.conf` | Inside `server { }` | TLS 1.2 and 1.3 only, a modern cipher list, and X25519 curve preference. |
+| `ssl_settings.conf` | Inside `server { }` | TLS 1.2 and 1.3 only and a modern cipher list. Key exchange uses the OpenSSL default groups, which start with the post-quantum `X25519MLKEM768`. |
 | `hsts_settings.conf` | Inside `server { }` | Adds `Strict-Transport-Security` with a one-year lifetime. |
 | `security_headers.conf` | Inside `server { }` | Adds `X-Content-Type-Options`, `Referrer-Policy`, and `X-Frame-Options`. |
 | `error_pages.conf` | Inside `server { }` | Serves the custom 404 and 50x pages. |
